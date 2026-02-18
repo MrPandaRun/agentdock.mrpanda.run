@@ -1,0 +1,14 @@
+---
+const providers = ["Claude Code", "Codex", "OpenCode"];
+---
+
+<div class="mt-6">
+  <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Current providers</p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    {
+      providers.map((provider) => (
+        <span class="dock-pill border-harbor-teal/30 text-slate-200">{provider}</span>
+      ))
+    }
+  </div>
+</div>

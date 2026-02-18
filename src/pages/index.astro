@@ -1,0 +1,308 @@
+---
+import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
+import ProviderBadges from "../components/ProviderBadges.astro";
+import Section from "../components/Section.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const painPoints = [
+  {
+    title: "Fragmented Agent State",
+    body: "Threads, run logs, and tool outputs scatter across apps. The coordination context breaks on every handoff.",
+  },
+  {
+    title: "Manual Handoff Overhead",
+    body: "Without a controller, switching provider means manual copy-paste and rebuilding execution intent.",
+  },
+  {
+    title: "Chat UI Is Not Control Plane",
+    body: "Serious multi-agent work needs routing, supervision, and resumable runtime control, not chat-only screens.",
+  },
+];
+
+const capabilities = [
+  {
+    title: "Agent Coordinator Core",
+    body: "Central control loop for routing, supervision, and failover across claude_code, codex, and opencode.",
+  },
+  {
+    title: "Unified Thread + Run Graph",
+    body: "One timeline that merges prompts, tool calls, outputs, and execution state across providers.",
+  },
+  {
+    title: "Session Resume Engine",
+    body: "Resume active runs with the same orchestrator state instead of replaying the full context window.",
+  },
+  {
+    title: "Policy-Based Provider Switching",
+    body: "Route by latency, capability, or cost policy while preserving execution metadata and continuity.",
+  },
+];
+
+const flowSteps = [
+  {
+    step: "01",
+    title: "Dock Your Session",
+    body: "Open agentdock.mrpanda.run and start a workspace-bound control session.",
+  },
+  {
+    step: "02",
+    title: "Coordinate and Route",
+    body: "The coordinator dispatches tasks to Claude Code, Codex, or OpenCode from one shared run graph.",
+  },
+  {
+    step: "03",
+    title: "Resume Anywhere",
+    body: "Reconnect and continue from the same orchestration state across desktop and remote relay sessions.",
+  },
+];
+
+const progressItems = [
+  {
+    title: "Desktop Core: Working",
+    points: [
+      "Coordinator loop and task routing are stable",
+      "Session resume loop is active",
+      "Cross-provider thread and run continuity are integrated",
+    ],
+  },
+  {
+    title: "Mobile Remote: In Progress",
+    points: [
+      "Remote control surface is being refined for touch workflows",
+      "Secure relay reliability is under active tuning",
+      "Beta hardening is focused on reconnect and coordination state sync",
+    ],
+  },
+];
+
+const roadmap = [
+  {
+    title: "Remote Session Sharing",
+    body: "Share scoped live coordination sessions with collaborators without exposing the full local runtime.",
+  },
+  {
+    title: "Multi-Agent Routing Policies",
+    body: "Define dispatch rules by task class, cost ceiling, latency target, and provider capability profile.",
+  },
+  {
+    title: "Operational Insights Layer",
+    body: "Runtime analytics for token usage, failover events, retry patterns, and coordination bottlenecks.",
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="AgentDock | Local-First Multi-Agent Control Plane"
+  description="AgentDock is the local-first multi-agent coordination control plane. Route providers, supervise runs, resume sessions, and keep one unified execution graph."
+>
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-harbor-night/85 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <a href="#hero" class="flex items-center gap-2.5">
+        <img src="/agentdock.jpg" alt="AgentDock logo" class="h-8 w-8 rounded-sm object-cover" />
+        <span class="font-display text-2xl tracking-tight text-harbor-mist">AgentDock</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a class="transition hover:text-harbor-teal" href="#why">Why</a>
+        <a class="transition hover:text-harbor-teal" href="#capabilities">Capabilities</a>
+        <a class="transition hover:text-harbor-teal" href="#progress">Progress</a>
+        <a class="transition hover:text-harbor-teal" href="#roadmap">Roadmap</a>
+        <a class="transition hover:text-harbor-teal" href="https://github.com/MrPandaRun/agentdock" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </nav>
+      <a
+        href="https://agentdock.mrpanda.run/beta"
+        class="rounded-lg border border-harbor-teal/45 bg-harbor-teal/10 px-3 py-1.5 text-sm font-semibold text-harbor-mist transition hover:border-harbor-teal hover:bg-harbor-teal/20"
+      >
+        Join Beta
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="py-16 md:py-24">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <div class="reveal" style="--delay: 0ms;">
+          <span class="dock-pill border-harbor-amber/50 text-harbor-amber">AI Command Harbor</span>
+          <h1 class="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.03] tracking-tight text-harbor-mist sm:text-5xl md:text-6xl">
+            Multi-Agent Coordination, Under One Command Harbor.
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
+            AgentDock is a local-first control plane for coordinating agent workflows: route providers, supervise
+            execution, preserve thread history, and resume sessions without context loss.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="https://agentdock.mrpanda.run/docs"
+              class="glow-hover rounded-lg border border-harbor-teal bg-harbor-teal px-5 py-2.5 font-semibold text-slate-950"
+            >
+              View Docs
+            </a>
+            <a
+              href="https://agentdock.mrpanda.run/beta"
+              class="glow-hover rounded-lg border border-harbor-amber/65 bg-harbor-amber/10 px-5 py-2.5 font-semibold text-harbor-amber"
+            >
+              Join Beta
+            </a>
+          </div>
+          <ProviderBadges />
+        </div>
+
+        <aside class="reveal harbor-card p-6 md:p-7" style="--delay: 140ms;">
+          <p class="font-display text-sm uppercase tracking-[0.18em] text-harbor-teal">Control Tower</p>
+          <h2 class="mt-3 font-display text-2xl text-harbor-mist">Coordinator Status</h2>
+          <div class="mt-5 space-y-3">
+            <div class="rounded-xl border border-slate-700/70 bg-slate-900/75 p-4">
+              <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Primary Domain</p>
+              <p class="mt-1 font-medium text-harbor-mist">agentdock.mrpanda.run</p>
+            </div>
+            <div class="rounded-xl border border-harbor-amber/40 bg-harbor-amber/10 p-4">
+              <p class="text-xs uppercase tracking-[0.16em] text-slate-300">Coordinator Focus</p>
+              <p class="mt-1 font-medium text-harbor-mist">Routing, supervision, and resumable state</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-slate-300">
+            Desktop coordinator core is already working. Mobile remote control is currently in progress and moving toward
+            beta hardening.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <Section
+      id="why"
+      eyebrow="Problem / Why AgentDock"
+      title="Agent workflows fail when coordination, context, and provider state live in separate tools."
+      lead="AgentDock closes the gap with a dedicated coordination control plane, not another chat wrapper."
+    >
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          painPoints.map((item, index) => (
+            <article class="reveal harbor-card glow-hover p-5" style={`--delay: ${index * 80}ms;`}>
+              <h3 class="font-display text-xl text-harbor-mist">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section
+      id="capabilities"
+      eyebrow="Core Capabilities"
+      title="Built to coordinate agents end-to-end, not just display messages."
+    >
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          capabilities.map((item, index) => (
+            <article class="reveal harbor-card glow-hover p-6" style={`--delay: ${index * 70}ms;`}>
+              <h3 class="font-display text-2xl text-harbor-mist">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section
+      id="how"
+      eyebrow="How It Works"
+      title="Three steps from command intake to coordinated execution."
+      lead="Start the session, let the coordinator route and supervise provider runs, then resume from the same state."
+    >
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          flowSteps.map((item, index) => (
+            <article class="reveal harbor-card glow-hover p-5" style={`--delay: ${index * 90}ms;`}>
+              <span class="font-display text-4xl leading-none text-harbor-amber">{item.step}</span>
+              <h3 class="mt-3 font-display text-2xl text-harbor-mist">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="reveal mt-6" style="--delay: 200ms;">
+        <ArchitectureDiagram />
+      </div>
+    </Section>
+
+    <Section
+      id="progress"
+      eyebrow="Current Progress"
+      title="Coordinator runtime is operational today, while remote mobile control is under active development."
+    >
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          progressItems.map((item, index) => (
+            <article class="reveal harbor-card p-6" style={`--delay: ${index * 90}ms;`}>
+              <h3 class="font-display text-2xl text-harbor-mist">{item.title}</h3>
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
+                {item.points.map((point) => <li>• {point}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section
+      id="roadmap"
+      eyebrow="Next Roadmap"
+      title="The next phase focuses on remote collaboration depth, policy routing, and operational telemetry."
+    >
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          roadmap.map((item, index) => (
+            <article class="reveal harbor-card glow-hover p-5" style={`--delay: ${index * 90}ms;`}>
+              <h3 class="font-display text-xl text-harbor-mist">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <section id="cta" class="py-16 md:py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal harbor-card border-harbor-teal/40 bg-gradient-to-r from-slate-950/80 via-harbor-slate/50 to-slate-950/70 p-7 md:p-10">
+          <p class="font-display text-sm uppercase tracking-[0.18em] text-harbor-teal">CTA</p>
+          <h2 class="mt-3 max-w-3xl font-display text-3xl leading-tight text-harbor-mist md:text-4xl">
+            Put agent coordination on an actual control plane.
+          </h2>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+            Launch from <span class="font-semibold text-harbor-mist">agentdock.mrpanda.run</span> and run multi-agent
+            workflows with unified coordination, session continuity, and provider control.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href="https://agentdock.mrpanda.run/docs"
+              class="glow-hover rounded-lg border border-harbor-teal bg-harbor-teal px-5 py-2.5 font-semibold text-slate-950"
+            >
+              View Docs
+            </a>
+            <a
+              href="https://agentdock.mrpanda.run/beta"
+              class="glow-hover rounded-lg border border-harbor-amber/65 bg-harbor-amber/10 px-5 py-2.5 font-semibold text-harbor-amber"
+            >
+              Join Beta
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/70 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-6 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
+      <p>© {year} AgentDock. Local-first multi-agent coordination control plane.</p>
+      <div class="flex items-center gap-4">
+        <a class="transition hover:text-harbor-teal" href="https://agentdock.mrpanda.run">agentdock.mrpanda.run</a>
+        <a class="transition hover:text-harbor-teal" href="https://github.com/MrPandaRun/agentdock" target="_blank" rel="noreferrer">
+          github.com/MrPandaRun/agentdock
+        </a>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

@@ -1,0 +1,45 @@
+<div class="harbor-card p-5 md:p-6">
+  <div class="flex items-center justify-between gap-4">
+    <p class="font-display text-sm uppercase tracking-[0.2em] text-harbor-teal">Architecture</p>
+    <span class="dock-pill border-harbor-amber/45 text-harbor-amber">Coordination Core + Secure Relay</span>
+  </div>
+
+  <div class="mt-5 grid gap-3 md:grid-cols-3">
+    <div class="rounded-xl border border-harbor-teal/40 bg-harbor-slate/60 p-4 md:col-span-2">
+      <p class="font-display text-lg text-harbor-mist">Local Agent Coordinator</p>
+      <p class="mt-1 text-sm text-slate-300">Task router + run supervisor + thread graph + resume state</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <span class="dock-pill border-slate-600/70 text-slate-200">claude_code adapter</span>
+        <span class="dock-pill border-slate-600/70 text-slate-200">codex adapter</span>
+        <span class="dock-pill border-slate-600/70 text-slate-200">opencode adapter</span>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-slate-700/75 bg-slate-900/80 p-4">
+      <p class="font-display text-lg text-harbor-mist">Local Runtime</p>
+      <p class="mt-1 text-sm text-slate-300">Execution stays on-device by default</p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:gap-2">
+    <div class="flex items-center justify-center text-center text-xs uppercase tracking-[0.14em] text-slate-400 md:w-32">
+      <span class="md:hidden">Encrypted relay ↓</span>
+      <span class="hidden md:inline">Encrypted relay →</span>
+    </div>
+
+    <div class="flex-1 rounded-xl border border-harbor-amber/35 bg-harbor-amber/10 p-4">
+      <p class="font-display text-lg text-harbor-mist">Secure Relay Path</p>
+      <p class="mt-1 text-sm text-slate-300">Scoped tunnel for remote monitoring and control</p>
+    </div>
+
+    <div class="flex-1 rounded-xl border border-slate-700/75 bg-slate-900/80 p-4">
+      <p class="font-display text-lg text-harbor-mist">Remote Console (Mobile in Progress)</p>
+      <p class="mt-1 text-sm text-slate-300">Live session mirror with controlled actions</p>
+    </div>
+  </div>
+
+  <p class="mt-4 text-sm leading-relaxed text-slate-300">
+    Agent coordination logic stays local-first. Remote access is opt-in and tunneled through a secure relay path, so
+    orchestration state remains consistent across reconnects.
+  </p>
+</div>
