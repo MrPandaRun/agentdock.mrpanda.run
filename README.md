@@ -1,6 +1,6 @@
-# AgentDock Landing (Astro SSG)
+# AgentClaw Landing (Astro SSG)
 
-Single-page marketing site for AgentDock, built with Astro + Tailwind and generated as static output.
+Single-page marketing site for AgentClaw, built with Astro + Tailwind and generated as static output.
 
 ## Local Development
 
